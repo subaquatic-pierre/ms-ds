@@ -1,113 +1,77 @@
-# Implementation Plan: [FEATURE]
+# Implementation Plan: DTSA 5501 Module 5 Practice Session
 
-**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
+**Branch**: `001-dtsa5501-module5-practice` | **Date**: 2026-12-15 | **Spec**: [spec.md](spec.md)
 
-**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
-
-**Note**: This template is filled in by the `/speckit-plan` command; its definition describes the execution workflow.
+**Input**: Feature specification from `/specs/001-dtsa5501-module5-practice/spec.md`
 
 ## Summary
 
-[Extract from feature spec: primary requirement + technical approach from research]
+Produce one Jupyter notebook, `module-05/practice-session.ipynb`, in the DTSA 5501 course folder. It has seven problems in the problem sets' format (A design, B written, C code with asserts), covering every module 1-4 topic. Each code stub carries guiding pseudocode in comments and no solution. A private reference implementation, kept in the session scratchpad and never committed, verifies the pseudocode and tests: tests must fail on empty stubs and pass on the reference.
 
 ## Technical Context
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
+**Language/Version**: Python 3.13 (`.venv`)
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
+**Primary Dependencies**: standard library only (`random`, `math`, `heapq` if the course uses it). `numpy` is available but not needed. Course notebooks use plain Python.
 
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
+**Storage**: files only. One `.ipynb`.
 
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
+**Testing**: plain `assert` cells, as in the course notebooks. Verification harness is a private script that executes the notebook's cells with the reference solutions injected.
 
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
+**Target Platform**: the learner's local Jupyter in `.venv`, no network.
 
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Project Type**: study material (a single notebook), not an application.
 
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]
+**Performance Goals**: all tests finish in under 30 seconds in total with a correct solution (spec SC-004).
 
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
+**Constraints**: no solutions in the committed notebook. No harder than the problem sets. Tests deterministic (seeded randomness).
 
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
-
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Scale/Scope**: 7 problems, roughly 3 parts each. Comparable in length to one problem set.
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+*GATE: passed before Phase 0 and re-checked after Phase 1.*
 
-[Gates determined based on constitution file]
+| Principle | How the plan satisfies it |
+|---|---|
+| I. Fidelity | Each problem is mapped to the problem-set question it imitates (research.md, "Question blueprint"). |
+| II. No concrete answers | Notebook ships stubs only. Reference solutions live outside the repo. |
+| III. Guiding pseudocode | Every code stub has pseudocode comments with inputs, outputs, edge cases and complexity (contracts/notebook-format.md). |
+| IV. Calibrated difficulty | Each problem is capped at the difficulty of its source problem-set question. |
+| V. Course-style notebooks | A/B/C structure and asserts per Principle V. |
+| VI. Verified accuracy | Verification workflow in quickstart.md: stubs fail, reference passes, plus mutant checks. |
+| VII. Integrity of sources | Public material is for style only. Live assessment items and answer keys are skipped. |
+
+No violations, so Complexity Tracking is not needed.
 
 ## Project Structure
 
 ### Documentation (this feature)
 
 ```text
-specs/[###-feature]/
-├── plan.md              # This file (/speckit-plan command output)
-├── research.md          # Phase 0 output (/speckit-plan command)
-├── data-model.md        # Phase 1 output (/speckit-plan command)
-├── quickstart.md        # Phase 1 output (/speckit-plan command)
-├── contracts/           # Phase 1 output (/speckit-plan command)
-└── tasks.md             # Phase 2 output (/speckit-tasks command - NOT created by /speckit-plan)
+specs/001-dtsa5501-module5-practice/
+├── plan.md
+├── research.md
+├── data-model.md
+├── quickstart.md
+├── contracts/
+│   └── notebook-format.md
+├── checklists/requirements.md
+└── tasks.md            # created later by /speckit-tasks
 ```
 
 ### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+01-data-structures-and-algorithms/
+└── 01-algorithms-for-searching-sorting-and-indexing/
+    └── module-05/
+        └── practice-session.ipynb     # the deliverable (committed)
 
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+<session scratchpad>/dtsa5501-m5/       # NOT in the repo
+├── reference_solutions.py              # private correct implementations
+├── build_notebook.py                   # generates the notebook
+└── verify.py                           # runs the checks in quickstart.md
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
-
-## Complexity Tracking
-
-> **Fill ONLY if Constitution Check has violations that must be justified**
-
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+**Structure Decision**: one deliverable file in the existing empty `module-05/` folder. Build and verification scripts and the reference solutions stay outside the repo so no solution is ever committed (Principle II, VI).

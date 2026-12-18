@@ -50,6 +50,34 @@ MS-DS plus the AI Graduate Certificate (30 credits). The AI elective candidates 
 
 Each course folder has a `module-NN/` directory per week (Jupyter notebooks, PDFs, data) and the course notes PDF. New courses follow the same `NN-course-name/module-NN/` pattern.
 
+## Dependencies and setup
+
+The notebooks run in Jupyter. The data structures notebooks use a Python kernel. The statistical inference notebooks (for example `02-statistical-inference/01-probability-foundations/module-01/descriptive-and-axioms.ipynb`) use an **R** kernel (`ir`).
+
+### Python
+
+Needs Python 3.10 or newer. The pinned packages are in [`requirements.txt`](requirements.txt): numpy, scipy, matplotlib, opencv-python, ipykernel, nbconvert/nbformat and black.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m ipykernel install --user --name ms-ds --display-name "Python (ms-ds)"
+```
+
+Then pick the `Python (ms-ds)` kernel in VS Code or Jupyter. `requirements.txt` has no Jupyter front end (`jupyterlab` or `notebook`), so install one if you want to run Jupyter in the browser: `pip install jupyterlab`.
+
+### R (statistical inference notebooks)
+
+Install R from your package manager (on Debian: `sudo apt install r-base`) or from [CRAN](https://cran.r-project.org/). Then register the R kernel from inside R:
+
+```r
+install.packages("IRkernel")
+IRkernel::installspec()   # add user = FALSE to install system-wide
+```
+
+Check that both kernels show up with `jupyter kernelspec list`. You should see `ir` next to the Python kernel. The notebooks so far use only base R (`sample`, `table`, `plot`), so no other R packages are needed. If a later notebook needs more, install them with `install.packages()` and add them to this list.
+
 ## Tooling
 
 - Python in a local `.venv` (not committed).

@@ -19,3 +19,4 @@ __pycache__/
 # Spec Kit and Claude Code (never commit)
 .specify/
 .claude/
+specs/

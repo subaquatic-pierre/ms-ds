@@ -61,20 +61,41 @@ The slide says $F$ is "always increasing". Strictly it is non-decreasing: it sta
 
 Interval probabilities: $P(a \le X \le b) = F(b) - F(a)$.
 
-## 4. Expected value and variance
+## 4. Expected value
 
-Same ideas as module 3, with the sum replaced by an integral and $P(X = k)$ by $f(x)\,dx$.
+**What it is.** The long-run average of $X$, the balance point of the density.
 
-|        | Discrete                    | Continuous                                     |
-| ------ | --------------------------- | ---------------------------------------------- |
-| $E(X)$ | $\sum_k k\,P(X=k)$          | $\int_{-\infty}^{\infty} x f(x)\,dx$           |
-| $V(X)$ | $\sum_k (k-\mu_X)^2 P(X=k)$ | $\int_{-\infty}^{\infty} (x-\mu_X)^2 f(x)\,dx$ |
+**Without integrating** (use these first):
 
-The computational formula still holds. Expand the square and split the integral:
+| Situation                  | $E(X)$                 |
+| -------------------------- | ---------------------- |
+| Uniform $U[a, b]$          | $\dfrac{a+b}{2}$       |
+| Normal $N(\mu, \sigma^2)$  | $\mu$                  |
+| Density symmetric about $c$ (mean exists) | $c$     |
+| Scale and shift            | $E(aX + b) = aE(X) + b$ |
+| Sum                        | $E(X + Y) = E(X) + E(Y)$ |
 
-$$V(X) = \int x^2 f\,dx - 2\mu_X \int x f\,dx + \mu_X^2 \int f\,dx = E(X^2) - (E(X))^2$$
+**Where these come from (the definition).** Needed only for a density with no ready-made formula:
 
-## 5. Uniform: $X \sim U[a, b]$
+$$E(X) = \int_{-\infty}^{\infty} x f(x)\,dx$$
+
+## 5. Variance
+
+**What it is.** The average squared distance of $X$ from its mean. It measures spread. The standard deviation is $\sigma_X = \sqrt{V(X)}$.
+
+**Without integrating** (use these first):
+
+| Situation                 | $V(X)$                  |
+| ------------------------- | ----------------------- |
+| Uniform $U[a, b]$         | $\dfrac{(b-a)^2}{12}$   |
+| Normal $N(\mu, \sigma^2)$ | $\sigma^2$              |
+| Scale and shift           | $V(aX + b) = a^2 V(X)$  |
+
+**Where these come from (the definition).** Needed only for a density with no ready-made formula:
+
+$$V(X) = \int_{-\infty}^{\infty} (x-\mu_X)^2 f(x)\,dx = E(X^2) - (E(X))^2, \qquad E(X^2) = \int_{-\infty}^{\infty} x^2 f(x)\,dx$$
+
+## 6. Uniform: $X \sim U[a, b]$
 
 **What it models.** A value equally likely to fall anywhere in $[a, b]$: a random number generator (usually on $[0,1]$), or the angle of a dart from the x-axis. (The slide calls the dart example "radial distance".)
 
@@ -84,15 +105,13 @@ The pdf is a flat rectangle. The cdf is a straight ramp from 0 to 1.
 
 **Mean and variance:**
 
-- $E(X) = \int_a^b \dfrac{x}{b-a}\,dx = \dfrac{b^2 - a^2}{2(b-a)} = \dfrac{a+b}{2}$, the midpoint.
-- $E(X^2) = \int_a^b \dfrac{x^2}{b-a}\,dx = \dfrac{b^3 - a^3}{3(b-a)} = \dfrac{a^2 + ab + b^2}{3}$.
-- $V(X) = E(X^2) - (E(X))^2 = \dfrac{(b-a)^2}{12}$.
+![Uniform mean and variance](images/uniform-mean-variance.png)
 
 **Example.** Aerosol particle diameter is uniform between 2 and 6 nm, so $f = \frac14$ on $[2, 6]$.
 
 $$P(X > 3) = \int_3^6 \tfrac14\,dx = \tfrac34$$
 
-## 6. Normal (Gaussian): $X \sim N(\mu, \sigma^2)$
+## 7. Normal (Gaussian): $X \sim N(\mu, \sigma^2)$
 
 **What it models.** Probably the most important distribution in probability and statistics. Heights, weights, some test scores and measurement errors are close to a bell curve.
 
@@ -111,7 +130,7 @@ $$f(x) = \frac{1}{\sqrt{2\pi}\,\sigma} e^{-(x-\mu)^2 / 2\sigma^2}, \quad -\infty
 
 The second parameter is the **variance**: in $N(1, 4)$, $\sigma = 2$. (R's `pnorm` takes $\sigma$, not $\sigma^2$.)
 
-## 7. Standard normal: $Z \sim N(0, 1)$
+## 8. Standard normal: $Z \sim N(0, 1)$
 
 $$f_Z(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2} \qquad \Phi(z) = P(Z \le z) = \int_{-\infty}^{z} f_Z(x)\,dx$$
 
@@ -121,6 +140,8 @@ $$f_Z(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2} \qquad \Phi(z) = P(Z \le z) = \int_{
 - Sums of standard normals matter a lot later in statistical analysis.
 
 **Calculation patterns:**
+
+![Standard normal calculation patterns](images/normal-patterns.png)
 
 | Question   | Method                     | Example                                                          |
 | ---------- | -------------------------- | ---------------------------------------------------------------- |
@@ -138,7 +159,7 @@ $$f_Z(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2} \qquad \Phi(z) = P(Z \le z) = \int_{
 
 **Critical values.** Inference often needs the $z$ with a given area. $z = 1.645$ gives $P(Z \le 1.645) = .95$, so $P(-1.645 \le Z \le 1.645) = .90$. In R: `qnorm(0.95)`.
 
-## 8. Standardising
+## 9. Standardising
 
 **Proposition.** If $X \sim N(\mu, \sigma^2)$ then
 
@@ -156,25 +177,21 @@ $$= \int_{-\infty}^{a} \frac{1}{\sqrt{2\pi}} e^{-u^2/2} du = \Phi(a)$$
 
 **Recipe:** standardise both ends, then use $\Phi$.
 
-### Example: $X \sim N(1, 4)$
+![What Phi is, with shift and scale](images/phi-shift-scale.png)
 
-**(a)** $P(0 \le X \le 3.2) = P(-0.5 \le Z \le 1.1) = \Phi(1.1) - \Phi(-0.5) \approx .5558$
+### Example: find a probability
 
-**(b)** Find $a$ with $P(X \le a) = 0.7$. This runs the table backwards:
+![Standardising: find a probability](images/standardise-probability.png)
 
-- We need $\Phi\left(\frac{a-1}{2}\right) = 0.7$.
-- The table has $\Phi(.52) = .6985$ and $\Phi(.53) = .7019$, so take $.525$.
-- $\frac{a-1}{2} = .525$, so $a = 2.05$.
+### Example: find a value from a probability
+
+![Standardising: find a value](images/standardise-value.png)
 
 ### Example: brake reaction time
 
-$X \sim N(1.25, 0.46^2)$ seconds.
+![Brake reaction time example](images/brake-example.png)
 
-$$P(1 \le X \le 1.75) = P(-.543 \le Z \le 1.087) = \Phi(1.087) - \Phi(-.543) \approx .568$$
-
-The assumption is that reaction time is well described by a normal distribution. A normal allows negative times, but here that probability is tiny.
-
-## 9. Normal approximation to the binomial
+## 10. Normal approximation to the binomial
 
 For large $n$, $X \sim \text{Bin}(n, p)$ is close to normal with $\mu = np$ and $\sigma^2 = np(1-p)$. Rule of thumb: use it when $np(1-p) \ge 10$.
 
@@ -184,15 +201,19 @@ $$\frac{X - np}{\sqrt{np(1-p)}} \approx N(0, 1)$$
 
 $$P(a \le X \le b) \approx \Phi\left(\frac{b + 0.5 - \mu}{\sigma}\right) - \Phi\left(\frac{a - 0.5 - \mu}{\sigma}\right)$$
 
+![Standardising a binomial](images/binomial-standardise.png)
+
 **Example.** 1000 website visitors, each registers with $p = .25$. Probability of 200 to 225 registrations:
 
 - $\mu = 250$, $\sigma^2 = 187.5$.
 - $P(199.5 \le X \le 225.5) = P(-3.688 \le Z \le -1.789)$
 - $= \Phi(-1.789) - \Phi(-3.688) \approx .0368 - .0001 = .0367$
 
-So about **3.7%**. (The handwritten note on the slide says 3.5%, but the working gives .0367.)
+So about **3.7%**. (The handwritten note on the slide says 3.5%. The normal approximation gives .0367; the exact binomial sum is .0356.)
 
-## 10. Cheat sheet
+## 11. Cheat sheet
+
+![Continuous distributions cheat sheet](images/cheat-sheet.png)
 
 | Distribution      | pdf                                                   | cdf                                     | $E$             | $V$                  |
 | ----------------- | ----------------------------------------------------- | --------------------------------------- | --------------- | -------------------- |
@@ -201,6 +222,8 @@ So about **3.7%**. (The handwritten note on the slide says 3.5%, but the working
 | $N(0,1)$          | $\frac{1}{\sqrt{2\pi}}e^{-x^2/2}$                     | $\Phi(x)$                               | $0$             | $1$                  |
 
 **R:**
+
+![R functions](images/r-functions.png)
 
 | Task                 | Uniform          | Normal                |
 | -------------------- | ---------------- | --------------------- |

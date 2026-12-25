@@ -378,10 +378,10 @@ def computeShortestPathCV2(
 
 
 def main():
-    # img = cv2.imread("maze.png")
-    img = cv2.imread("maze3.JPG")
+    # img = cv2.imread("images/maze.png")
+    img = cv2.imread("images/maze3.JPG")
     if img is None:
-        raise FileNotFoundError("Could not load 'maze.png'—check the file path.")
+        raise FileNotFoundError("Could not load 'images/maze.png'—check the file path.")
 
     graph = DirectedGraphFromImage(img)
     p, dist = computeShortestPathCV2(
@@ -399,7 +399,7 @@ def main():
 
     # Optional: also draw on original BGR img and save to disk
     drawPath(img, p, 2)
-    cv2.imwrite("maze-solution.png", img)
+    cv2.imwrite("images/maze-solution.png", img)
 
 
 if __name__ == "__main__":

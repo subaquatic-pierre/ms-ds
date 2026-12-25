@@ -222,7 +222,7 @@ $$E(Y) = \frac{r(1-p)}{p}, \qquad V(Y) = \frac{r(1-p)}{p^2}$$
 
 ## 11. How the families relate
 
-![How the families relate](families.png)
+![How the families relate](images/families.png)
 
 **Binomial vs negative binomial.** Both use independent Bernoulli trials. The difference is what is fixed in advance.
 
@@ -241,7 +241,7 @@ $$E(Y) = \frac{r(1-p)}{p}, \qquad V(Y) = \frac{r(1-p)}{p^2}$$
 
 ## 12. Cheat sheet
 
-![Discrete distributions cheat sheet](cheat-sheet.png)
+![Discrete distributions cheat sheet](images/cheat-sheet.png)
 
 | Distribution               | Counts                         | pmf                            | Support       | cdf                          | $E$                | $V$                  |
 | -------------------------- | ------------------------------ | ------------------------------ | ------------- | ---------------------------- | ------------------ | -------------------- |

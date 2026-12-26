@@ -10,6 +10,8 @@
 | Standard normal | The normal distribution with $\mu = 0$ and $\sigma^2 = 1$, written $Z$.             |
 | $\Phi(z)$       | The cdf of $Z$, $P(Z \le z)$.                                                       |
 | Standardising   | Turning a normal $X$ into $Z$ with $Z = (X - \mu)/\sigma$.                          |
+| Poisson rv      | Discrete: the number of events in a time period.                                    |
+| Exponential rv  | Continuous: the waiting time until an event.                                        |
 | Critical value  | The $z$ that leaves a chosen area under the standard normal curve.                  |
 
 ## 1. Continuous random variables
@@ -211,22 +213,54 @@ $$P(a \le X \le b) \approx \Phi\left(\frac{b + 0.5 - \mu}{\sigma}\right) - \Phi\
 
 So about **3.7%**. (The handwritten note on the slide says 3.5%. The normal approximation gives .0367; the exact binomial sum is .0356.)
 
-## 11. Cheat sheet
+## 11. Poisson: $X \sim \text{Poisson}(\lambda)$
+
+A **discrete** rv: the number of events in a fixed time period, where $\lambda > 0$ is the average number per period. Examples: customers arriving per hour, cars crossing a bridge per day.
+
+$$P(X = k) = \frac{\lambda^k}{k!} e^{-\lambda}, \quad k = 0, 1, 2, \dots$$
+
+$$E(X) = \lambda \qquad V(X) = \lambda$$
+
+**Example** ($\lambda = 4.5$ mosquitoes in a trap): $P(X = 5) \approx .1708$ and $P(X \le 5) \approx .7029$.
+
+In R: `dpois(5, 4.5)` and `ppois(5, 4.5)`.
+
+A Poisson rv has no upper limit, so it is only a model when the real count is limited (a factory cannot make infinitely many defective parts).
+
+## 12. Exponential: $X \sim \text{Exp}(\lambda)$
+
+A **continuous** rv: the waiting time until an event, where $\lambda > 0$ is the rate. Examples: time until a light bulb fails, waiting time in a queue.
+
+$$f(x) = \lambda e^{-\lambda x}, \quad x \ge 0$$
+
+$$F(x) = 1 - e^{-\lambda x} \qquad P(X > x) = e^{-\lambda x}$$
+
+$$E(X) = \frac{1}{\lambda} \qquad V(X) = \frac{1}{\lambda^2}$$
+
+**Link to Poisson.** If events per unit of time are Poisson($\lambda$), the time between events is Exp($\lambda$). With 5 customers per hour, the expected gap is $1/5$ hour.
+
+**Memoryless.** Time already waited does not matter:
+
+$$P(X > s + t \mid X > s) = P(X > t)$$
+
+## 13. Cheat sheet
 
 ![Continuous distributions cheat sheet](images/cheat-sheet.png)
 
-| Distribution      | pdf                                                   | cdf                                     | $E$             | $V$                  |
-| ----------------- | ----------------------------------------------------- | --------------------------------------- | --------------- | -------------------- |
-| $U[a,b]$          | $\frac{1}{b-a}$ on $[a,b]$                            | $\frac{x-a}{b-a}$ on $[a,b]$            | $\frac{a+b}{2}$ | $\frac{(b-a)^2}{12}$ |
-| $N(\mu,\sigma^2)$ | $\frac{1}{\sqrt{2\pi}\sigma}e^{-(x-\mu)^2/2\sigma^2}$ | $\Phi\left(\frac{x-\mu}{\sigma}\right)$ | $\mu$           | $\sigma^2$           |
-| $N(0,1)$          | $\frac{1}{\sqrt{2\pi}}e^{-x^2/2}$                     | $\Phi(x)$                               | $0$             | $1$                  |
+| Distribution | pmf / pdf | cdf | $E$ | $V$ |
+| --- | --- | --- | --- | --- |
+| $U[a,b]$ | $\frac{1}{b-a}$ on $[a,b]$ | $\frac{x-a}{b-a}$ on $[a,b]$ | $\frac{a+b}{2}$ | $\frac{(b-a)^2}{12}$ |
+| $N(\mu,\sigma^2)$ | $\frac{1}{\sqrt{2\pi}\sigma}e^{-(x-\mu)^2/2\sigma^2}$ | $\Phi\left(\frac{x-\mu}{\sigma}\right)$ | $\mu$ | $\sigma^2$ |
+| $N(0,1)$ | $\frac{1}{\sqrt{2\pi}}e^{-x^2/2}$ | $\Phi(x)$ | $0$ | $1$ |
+| Poisson($\lambda$) | $\frac{\lambda^k}{k!}e^{-\lambda}$, $k = 0, 1, \dots$ | $\sum_{j \le k} P(X=j)$ | $\lambda$ | $\lambda$ |
+| Exp($\lambda$) | $\lambda e^{-\lambda x}$, $x \ge 0$ | $1 - e^{-\lambda x}$ | $\frac{1}{\lambda}$ | $\frac{1}{\lambda^2}$ |
 
 **R:**
 
 ![R functions](images/r-functions.png)
 
-| Task                 | Uniform          | Normal                |
-| -------------------- | ---------------- | --------------------- |
-| $P(X \le x)$         | `punif(x, a, b)` | `pnorm(x, mu, sigma)` |
-| $x$ for a given area | `qunif(q, a, b)` | `qnorm(q, mu, sigma)` |
-| density height       | `dunif(x, a, b)` | `dnorm(x, mu, sigma)` |
+| Task | Uniform | Normal | Poisson | Exponential |
+| --- | --- | --- | --- | --- |
+| $P(X \le x)$ | `punif(x, a, b)` | `pnorm(x, mu, sigma)` | `ppois(x, lambda)` | `pexp(x, lambda)` |
+| $x$ for a given area | `qunif(q, a, b)` | `qnorm(q, mu, sigma)` | `qpois(q, lambda)` | `qexp(q, lambda)` |
+| pmf / density | `dunif(x, a, b)` | `dnorm(x, mu, sigma)` | `dpois(x, lambda)` | `dexp(x, lambda)` |

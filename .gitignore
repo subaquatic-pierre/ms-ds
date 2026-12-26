@@ -20,3 +20,4 @@ __pycache__/
 .specify/
 .claude/
 specs/
+.obsidian

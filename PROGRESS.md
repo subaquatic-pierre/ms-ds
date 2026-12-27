@@ -6,7 +6,7 @@ Where we are in the MS-DS course work. Claude reads this at the start of a chat 
 
 **Pending exams:** DTSA 5501, 5502 and 5503 module 5 (exam modules). Practice questions are built for 5501 only (not attempted yet).
 
-Last updated: 26-12-24
+Last updated: 26-12-27
 
 ## Status key
 
@@ -57,7 +57,8 @@ Last updated: 26-12-24
 | 2      | Conditional prob.   | Done   | 26-12-21 |
 | 3      | Discrete rvs        | Doing  |          |
 | 4      | Continuous rvs      | Doing  |          |
-| 5      |                     | Todo   |          |
+| 5      | Joint distributions | Todo   |          |
+| 6      | Central limit thm.  | Todo   |          |
 
 ### DTSA 5002 Statistical Inference for Estimation: todo
 

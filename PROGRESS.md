@@ -1,10 +1,6 @@
 # Progress
 
-Where we are in the MS-DS course work. Claude reads this at the start of a chat to know which course and module is current. Update it whenever a module or course is finished.
-
-**Current:** DTSA 5001 Probability Theory, modules 3 to 6 (slide notes written for all four). Module 2 finished 26-12-21.
-
-**Pending exams:** DTSA 5501, 5502 and 5503 module 5 (exam modules). Practice questions are built for 5501 only (not attempted yet).
+**Current:** DTSA 5001 Probability Theory, module 6 (slide notes written, no problem set in the repo yet). Modules 1 to 5 are done.
 
 Last updated: 26-12-27
 
@@ -55,9 +51,9 @@ Last updated: 26-12-27
 | ------ | ------------------- | ------ | -------- |
 | 1      | Descriptive, axioms | Done   | 26-12-20 |
 | 2      | Conditional prob.   | Done   | 26-12-21 |
-| 3      | Discrete rvs        | Doing  |          |
-| 4      | Continuous rvs      | Doing  |          |
-| 5      | Joint distributions | Doing  |          |
+| 3      | Discrete rvs        | Done   | 26-12-25 |
+| 4      | Continuous rvs      | Done   | 26-12-27 |
+| 5      | Joint distributions | Done   | 26-12-27 |
 | 6      | Central limit thm.  | Doing  |          |
 
 ### DTSA 5002 Statistical Inference for Estimation: todo

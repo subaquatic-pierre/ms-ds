@@ -12,16 +12,16 @@ This repo holds notes, problem sets, notebooks and course files. Claude is used 
 - Eight-week sessions, six per year. Proctored exams in at least DTSA 5003.
 - Grades are letter grades on a 4.0 scale. All courses must be done within 8 years.
 
-| Part | Credits | Courses |
-|---|---|---|
-| Core: Data Structures & Algorithms (pathway) | 3 | DTSA 5501 Algorithms for Searching, Sorting & Indexing; 5502 Trees & Graphs: Basics; 5503 Dynamic Programming, Greedy Algorithms |
-| Core: Statistical Inference (pathway) | 3 | DTSA 5001 Probability Theory: Applications for Data Science; 5002 Statistical Inference for Estimation in Data Science; 5003 Statistical Inference & Hypothesis Testing in Data Science Applications |
-| Core: Vital Skills for Data Scientists | 4 | DTSA 5301 Data Science as a Field; 5302 Cybersecurity for Data Science; 5303 Ethical Issues in Data Science; 5304 Visualization Fundamentals |
-| Core: Data Mining Foundations & Practice | 3 | DTSA 5504 Data Mining Pipeline; 5505 Data Mining Methods; 5506 Data Mining Projects |
-| Core: Statistical Modeling for Data Science | 3 | DTSA 5011 Modern Regression Analysis in R; 5012 ANOVA Experimental Design; 5013 Generalized Linear Models & Nonparametric Regression |
-| Core: Machine Learning | 3 | DTSA 5509 Intro to Machine Learning: Supervised Learning; 5510 Unsupervised Algorithms in Machine Learning; 5511 Introduction to Deep Learning |
-| Core: Databases | 2 | DTSA 5733 Relational Database Design; 5734 The Structured Query Language (SQL) |
-| Electives | 9 | At least 3 must be DTSA-prefix courses (see below) |
+| Part                                         | Credits | Courses                                                                                                                                                                                              |
+| -------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Core: Data Structures & Algorithms (pathway) | 3       | DTSA 5501 Algorithms for Searching, Sorting & Indexing; 5502 Trees & Graphs: Basics; 5503 Dynamic Programming, Greedy Algorithms                                                                     |
+| Core: Statistical Inference (pathway)        | 3       | DTSA 5001 Probability Theory: Applications for Data Science; 5002 Statistical Inference for Estimation in Data Science; 5003 Statistical Inference & Hypothesis Testing in Data Science Applications |
+| Core: Vital Skills for Data Scientists       | 4       | DTSA 5301 Data Science as a Field; 5302 Cybersecurity for Data Science; 5303 Ethical Issues in Data Science; 5304 Visualization Fundamentals                                                         |
+| Core: Data Mining Foundations & Practice     | 3       | DTSA 5504 Data Mining Pipeline; 5505 Data Mining Methods; 5506 Data Mining Projects                                                                                                                  |
+| Core: Statistical Modeling for Data Science  | 3       | DTSA 5011 Modern Regression Analysis in R; 5012 ANOVA Experimental Design; 5013 Generalized Linear Models & Nonparametric Regression                                                                 |
+| Core: Machine Learning                       | 3       | DTSA 5509 Intro to Machine Learning: Supervised Learning; 5510 Unsupervised Algorithms in Machine Learning; 5511 Introduction to Deep Learning                                                       |
+| Core: Databases                              | 2       | DTSA 5733 Relational Database Design; 5734 The Structured Query Language (SQL)                                                                                                                       |
+| Electives                                    | 9       | At least 3 must be DTSA-prefix courses (see below)                                                                                                                                                   |
 
 Source PDFs are in [`curriculum/`](curriculum/): the two recommended learner journeys (computer science and statistics). They list the same courses and differ only in which pathway comes first.
 
